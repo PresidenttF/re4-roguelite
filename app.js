@@ -91,7 +91,7 @@ const FIRST = { gun: 1, knife: 1, hp: 1, ehp: 1, espd: 1, money: 1, price: 1 };
 const STATS = [["gun", "ضرر الأسلحة", "Gun damage", 1], ["knife", "ضرر السكين", "Knife damage", 1], ["hp", "صحتك القصوى", "Your max health", 1], ["ehp", "صحة الأعداء", "Enemy health", -1], ["espd", "سرعة الأعداء", "Enemy speed", -1], ["money", "فلوس الغرف", "Room money", 1], ["price", "أسعار التاجر", "Merchant prices", -1]];
 let S;
 function shuffled(n) { const a = [...Array(n).keys()]; for (let i = n; i-- > 1;) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function newRun() { S = { cleared: 1, kit: rnd(KITS.length), m: { ...FIRST }, taken: [], bag: [], saws: [], hand: [] }; dealTwo(); }
+function newRun() { S = { cleared: 1, kit: rnd(KITS.length), m: { ...FIRST }, taken: [], bag: [], hand: [] }; dealTwo(); }
 function dealTwo() {
   if (S.bag.length < 2) S.bag = [...shuffled(CARDS.length).filter(i => i !== S.bag[0]), ...S.bag];
   S.hand = [CARDS[S.bag.pop()], CARDS[S.bag.pop()]];
@@ -104,19 +104,16 @@ function pick(i) {
   for (const [k, v] of Object.entries(c[6])) k === "gamble" ? rnd(2) && (S.m.ehp *= v) : S.m[k] *= v;
   S.taken.push(c);
   S.cleared += S.cleared === 10 || S.cleared === 20 ? 2 : 1;      // the merchant after those two bosses is a room of his own
-  if (S.cleared < 30) {
-    if (S.cleared % 10 && !rnd(3)) S.saws.push(S.cleared);
-    dealTwo();
-  }
+  if (S.cleared < 30) dealTwo();
   draw(true);
 }
 const room = n => n % 10 === 0 ? "boss-cell" : n === 11 || n === 21 ? "shop" : n % 10 === 5 ? "shop-after" : "";
 function draw(moved) {
-  const end = S.cleared === 30, a = ar(), n = S.cleared, saw = S.saws.includes(n);
-  $("#track").innerHTML = Array.from({ length: 30 }, (_, k) => k + 1).map(k => `<li class="${room(k)}${k < n ? " done" : k === n ? " now" : ""}${S.saws.includes(k) ? " saw" : ""}">${k}</li>`).join("");
+  const end = S.cleared === 30, a = ar(), n = S.cleared;
+  $("#track").innerHTML = Array.from({ length: 30 }, (_, k) => k + 1).map(k => `<li class="${room(k)}${k < n ? " done" : k === n ? " now" : ""}">${k}</li>`).join("");
   $("#said").innerHTML = end
     ? (a ? "الغرفة 30، الأخيرة. ما أحد يعرف وش ينتظرك هناك. وصلها في اللعبة وبتعرف." : "Room 30, the last one. Nobody knows what waits there. Reach it in the game and find out.")
-    : (saw ? `<b>${a ? "سوبر سلفادور كان في هذي الغرفة!" : "Super Salvador was in this room!"}</b> ` : "") + (a ? `نظفت الغرفة ${n}! اختر بطاقة:` : `Room ${n} cleared! Choose a card:`);
+    : a ? `نظفت الغرفة ${n}! اختر بطاقة:` : `Room ${n} cleared! Choose a card:`;
   $$(".card").forEach((b, i) => {
     const c = S.hand[i], rare = RARE.includes(c), leg = LEGEND.includes(c);
     b.className = "card" + (rare ? " rare" : leg ? " legend-card" : "") + (moved && !end ? " dealt" : "");
