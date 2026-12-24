@@ -47,25 +47,26 @@ kbd { display: inline-block; min-width: 2.1em; padding: .1em .5em; text-align: c
 .progress::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(100%/30 - 2px), var(--night) calc(100%/30 - 2px) calc(100%/30)); }
 
 /* ---- the poster, in the same layers and places as the game's title screen (2560 x 1440) ---- */
-.hero { position: relative; height: clamp(620px, 100svh, 62vw + 60px); padding: 0; overflow: hidden; isolation: isolate; }
+.hero { position: relative; height: clamp(620px, 100svh, 62vw + 60px); padding: 0; overflow: clip; isolation: isolate; }
 .stage { position: absolute; top: 40px; right: 0; width: max(100%, 1102px); aspect-ratio: 16/9; mask: linear-gradient(#000 72%, transparent); z-index: -2; user-select: none; }
 .stage > * { position: absolute; }
 .stage .bg { inset: 0; width: 100%; height: 100%; }
 .fig { position: relative; }
 .fig img { width: 100%; height: auto; }
 .stage > .fig { position: absolute; transform: translate(calc(var(--sx, 0) * var(--d)), calc(var(--sy, 0) * var(--d))); }
-/* who they are is a surprise: only the same pair of eyes, three times */
-.eyes { display: flex; justify-content: space-between; translate: -50% -50%; }
-.e1 { left: 41%; top: 45%; width: 3.4%; }
-.e2 { left: 79.5%; top: 41%; width: 4.2%; }
-.e3 { left: 92%; top: 47%; width: 2.8%; }
-.stage .leon { left: 42.23%; top: 28.82%; width: 32.19%; --d: 22px; }
+/* who they are is a surprise: shadows only, never a name or a lit face */
+.stage .s1 { left: 45.31%; top: 0; width: 45.27%; --d: 5px; }
+.stage .s2 { left: 26.8%; top: 15.76%; width: 31.45%; --d: 9px; }
+.stage .s3 { left: 68.79%; top: 18.96%; width: 35.12%; --d: 10px; }
+.stage .leon { left: 40.78%; top: 26.32%; width: 34.92%; --d: 22px; }
 .mist { inset: -10%; background: url(img/mist.webp) 0 0/640px; opacity: .11; animation: mist 60s linear infinite; }
 @keyframes mist { to { background-position: 640px -640px; } }
 .embers { inset: 0; width: 100%; height: 100%; }
-.eye { width: 44%; aspect-ratio: 1.6; mix-blend-mode: screen; background: radial-gradient(closest-side, #ff5a3c, #f21a0a 28%, #a8080055 55%, transparent); animation: glow 4s ease-in-out infinite alternate; }
+.eye { position: absolute; width: var(--e); aspect-ratio: 1.5; translate: -50% -50%; mix-blend-mode: screen; background: radial-gradient(closest-side, #ff5a3c, #f21a0a 28%, #a8080055 55%, transparent); animation: glow 4s ease-in-out infinite alternate; }
 @keyframes glow { from { opacity: .7; } }
-.e2 .eye { animation-delay: -1s; } .e3 .eye { animation-delay: -2.5s; }
+.s1 .eye { --e: 8%; left: 43.74%; top: 18.95%; }
+.s2 .eye { --e: 10.2%; aspect-ratio: 2; left: 45.71%; top: 17.52%; } .s2 .eye:last-child { left: 54.66%; top: 17.2%; }
+.s3 .eye { --e: 13.3%; aspect-ratio: 1; left: 53.28%; top: 18.74%; } .s3 .eye:last-child { --e: 11.7%; left: 63.52%; top: 19.15%; animation-delay: -1s; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #0b0f0af2, #0b0f0abf 30%, transparent 50%), linear-gradient(0deg, var(--night), transparent 26%); pointer-events: none; }
 .pitch { position: absolute; left: clamp(1.25rem, 5vw, 6rem); top: 54%; translate: 0 -50%; width: clamp(20rem, 32vw, 34rem); }
 .pitch h1 img { width: 112%; max-width: none; height: auto; margin-inline: -6%; }
