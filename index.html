@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RE4 Roguelite</title>
+<meta name="description" content="RE4 Roguelite: مود مجاني غير رسمي لـ Resident Evil 4 (2005). A free, unofficial roguelite mod for Resident Evil 4 (2005, Steam UHD): 30 random rooms, one life.">
+<meta property="og:title" content="RE4 Roguelite">
+<meta property="og:description" content="30 غرفة. حياة وحدة. ما في رجعة. 30 rooms. One life. No way back.">
+<meta property="og:url" content="https://presidenttf.github.io/re4-roguelite/">
+<meta property="og:image" content="https://presidenttf.github.io/re4-roguelite/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0f0a">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+<script>
+// the language is set before the page is drawn: ?lang=, then the last choice, then the browser's own
+(() => {
+  let l = new URLSearchParams(location.search).get("lang");
+  try { l = l || localStorage.lang; } catch {}
+  if (l !== "ar" && l !== "en") l = navigator.language.startsWith("ar") ? "ar" : "en";
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+  document.documentElement.classList.add("js");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main"><span lang="ar">تجاوز إلى المحتوى</span><span lang="en">Skip to content</span></a>
+
+<header class="top">
+  <a class="brand" href="#top">RE4 <b>ROGUELITE</b></a>
+  <nav id="nav" aria-label="Sections / الأقسام">
+    <a href="#run"><span lang="ar">الجولة</span><span lang="en">The run</span></a>
+    <a href="#more"><span lang="ar">التفاصيل</span><span lang="en">Details</span></a>
+    <a href="#install"><span lang="ar">التركيب</span><span lang="en">Install</span></a>
+    <a href="#keys"><span lang="ar">الأزرار</span><span lang="en">Keys</span></a>
+    <a href="#help"><span lang="ar">مشاكل وأسئلة</span><span lang="en">Help</span></a>
+  </nav>
+  <button class="lang" type="button"><span class="keep to-en" lang="en">English</span><span class="keep to-ar" lang="ar">العربية</span></button>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="nav"><span lang="ar">القائمة</span><span lang="en">Menu</span></button>
+  <div class="progress" aria-hidden="true"><i></i></div>
+</header>
+
+<main id="main">
+
+<!-- ============ opening ============ -->
+<section class="hero" id="top">
+  <div class="stage" aria-hidden="true">
+    <img class="bg" src="img/bg.webp" alt="" width="1920" height="1080">
+    <div class="fig s1"><img src="img/shadow1.webp" alt=""><i class="eye"></i></div>
+    <div class="fig s2"><img src="img/shadow2.webp" alt=""><i class="eye"></i><i class="eye"></i></div>
+    <div class="fig s3"><img src="img/shadow3.webp" alt=""><i class="eye"></i><i class="eye"></i></div>
+    <div class="fig leon"><img src="img/leon.webp" alt=""></div>
+    <div class="mist"></div>
+    <canvas class="embers"></canvas>
+  </div>
+  <div class="pitch">
+    <h1><img src="img/name.webp" width="976" height="224" alt="RE4 Roguelite"></h1>
+    <p class="for"><span lang="ar">مود مجاني من المعجبين للعبة <bdi>Resident Evil 4</bdi> الأصلية (2005)، نسخة Steam</span><span lang="en">A free fan mod for the original Resident Evil 4 (2005), Steam version</span></p>
+    <p class="motto"><span lang="ar">30 غرفة.
+حياة وحدة.
+ما في رجعة.</span><span lang="en">30 rooms.
+One life.
+No way back.</span></p>
+    <div class="cta">
+      <span class="dl" data-download></span>
+      <a class="ghost" href="#run"><span lang="ar">كيف تمشي الجولة</span><span lang="en">How a run works</span></a>
+    </div>
+    <p class="need"><span lang="ar">لازم تكون عندك نسختك من اللعبة على Steam. المود غير رسمي وما له علاقة بـ Capcom.</span><span lang="en">You need your own copy of the game on Steam. Unofficial, not affiliated with Capcom.</span></p>
+  </div>
+  <button class="still" type="button"><span class="stop"><span lang="ar">أوقف الحركة</span><span lang="en">Stop motion</span></span><span class="play"><span lang="ar">شغّل الحركة</span><span lang="en">Play motion</span></span></button>
+</section>
+
+<!-- ============ the run ============ -->
+<section class="run" id="run">
+  <div class="wrap">
+    <h2><span lang="ar">كل جولة قرعة جديدة</span><span lang="en">Every run is a new draw</span></h2>
+    <div class="intro">
+      <p><span lang="ar">المود يخلط أكثر من 60 موقعًا من القرية والقلعة والجزيرة. تدخل غرفة، تقضي على كل اللي فيها، تختار بطاقة، وتنتقل للي بعدها. لو مت، انتهت الجولة وترجع من الصفر، بس نقاطك تبقى وتشتري فيها ترقيات دائمة.</span><span lang="en">The mod shuffles more than 60 places from the village, the castle and the island. You enter a room, clear everyone in it, pick a card and move on. Die and the run is over. You start from zero, but you keep your points and spend them on permanent upgrades.</span></p>
+      <p><span lang="ar">الغرف كلها في هذا الجدول: كل صف ينتهي بزعيم، ومين هو؟ تعرف لما توصله. جرّب تسحب البطاقات بنفسك، هذي نفس بطاقات المود ونفس أرقامه.</span><span lang="en">This is the whole run: every row ends with a boss. Who? You find out when you get there. Try drawing the cards yourself. They are the mod's own cards, with its own numbers.</span></p>
+    </div>
+
+    <ol class="track" id="track" aria-hidden="true"></ol>
+    <ul class="legend">
+      <li class="k-shop"><span lang="ar">تاجر: بعد الغرف 5 و15 و25، والغرفتين 11 و21</span><span lang="en">Merchant: after rooms 5, 15 and 25, and in rooms 11 and 21</span></li>
+      <li class="k-saw"><span lang="ar">سوبر سلفادور طلع هنا</span><span lang="en">Super Salvador showed up here</span></li>
+      <li class="k-boss"><span lang="ar">زعيم</span><span lang="en">Boss</span></li>
+    </ul>
+
+    <div class="deal" id="deal">
+      <div class="table">
+        <p class="said" id="said" role="status"></p>
+        <div class="hand" id="hand">
+          <button type="button" class="card"></button>
+          <button type="button" class="card"></button>
+        </div>
+        <button type="button" class="again" id="again"><span lang="ar">جولة جديدة</span><span lang="en">New run</span></button>
+      </div>
+      <div class="sheet">
+        <h3><span lang="ar">عتاد البداية</span><span lang="en">Starting kit</span></h3>
+        <p id="kit"></p>
+        <h3><span lang="ar">وضعك الحين</span><span lang="en">Where you stand</span></h3>
+        <dl id="stats"></dl>
+        <p class="taken" id="taken"></p>
+      </div>
+    </div>
+    <noscript><p>تجربة البطاقات تحتاج JavaScript. The card table needs JavaScript.</p></noscript>
+
+    <details class="all">
+      <summary><span lang="ar">كل البطاقات: 18 عادية، 6 نادرة، 6 أسطورية</span><span lang="en">Every card: 18 normal, 6 rare, 6 legendary</span></summary>
+      <div id="allcards"></div>
+    </details>
+    <details class="all">
+      <summary><span lang="ar">كل عتاد البداية: 16 عتادًا</span><span lang="en">Every starting kit: 16 of them</span></summary>
+      <ul id="allkits" class="kits"></ul>
+    </details>
+  </div>
+</section>
+
+<!-- ============ Super Salvador ============ -->
+<section class="saw">
+  <div class="wrap">
+    <h2><span lang="ar">أبو المنشارين ما له موعد</span><span lang="en">Super Salvador keeps no schedule</span></h2>
+    <p><span lang="ar">أول غرفة بس مضمونة. بعدها، كل غرفة قتال فيها احتمال واحد من ثلاثة إن سوبر سلفادور يكون داخلها بمنشاره المزدوج. ملفاته جاهزة داخل المود، ما تحتاج تحمّل شي.</span><span lang="en">Only the first room is safe. After that, every fight room has a one in three chance that Super Salvador is inside with his double chainsaw. His files come with the mod, there is nothing else to download.</span></p>
+    <p class="odds" aria-hidden="true"><i></i><i></i><i></i></p>
+  </div>
+</section>
+
+<!-- ============ details ============ -->
+<section class="more" id="more">
+  <div class="wrap">
+    <h2><span lang="ar">وش يصير داخل الجولة</span><span lang="en">What happens inside a run</span></h2>
+
+    <div class="split">
+      <div>
+        <h3><span lang="ar">أحداث الغرف</span><span lang="en">Room events</span></h3>
+        <p><span lang="ar">من الغرفة 4 وطالع، ممكن الغرفة تجي معها مفاجأة.</span><span lang="en">From room 4 on, a room may come with a surprise.</span></p>
+        <dl class="lines">
+          <div><dt><span lang="ar">غرفة النخبة</span><span lang="en">Elite room</span></dt><dd><span lang="ar">3 أعداء نخبة زيادة، والمكافأة <bdi dir="ltr">×2</bdi></span><span lang="en">3 more elite enemies, reward ×2</span></dd></div>
+          <div><dt><span lang="ar">ضد الوقت</span><span lang="en">Against the clock</span></dt><dd><span lang="ar">خلّصها في 90 ثانية والمكافأة <bdi dir="ltr">×2</bdi></span><span lang="en">Clear it in 90 seconds for reward ×2</span></dd></div>
+          <div><dt><span lang="ar">غرفة السكين</span><span lang="en">Knife room</span></dt><dd><span lang="ar">السكين <bdi dir="ltr">×3</bdi>، والأسلحة ربع الضرر، والمكافأة <bdi dir="ltr">×2</bdi></span><span lang="en">Knife ×3, guns deal a quarter, reward ×2</span></dd></div>
+          <div><dt><span lang="ar">هيجان</span><span lang="en">Frenzy</span></dt><dd><span lang="ar">الأعداء أسرع <bdi dir="ltr">25%</bdi>، والمكافأة <bdi dir="ltr">×1.5</bdi></span><span lang="en">Enemies 25% faster, reward ×1.5</span></dd></div>
+          <div><dt><span lang="ar">كمين</span><span lang="en">Ambush</span></dt><dd><span lang="ar">من الغرفة 13: نص الغرفة يموت ويطلع لك أبو منشار</span><span lang="en">From room 13: half the room dies and a chainsaw man appears</span></dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3><span lang="ar">الترقيات الدائمة</span><span lang="en">Permanent upgrades</span></h3>
+        <p><span lang="ar">كل جولة تعطيك نقاط حتى لو خسرت: نقطة لكل غرفة، و3 لكل زعيم، و10 للفوز. اضغط F7 قبل الجولة وتشتري.</span><span lang="en">Every run earns points, even a lost one: 1 per room, 3 per boss, 10 for a win. Press F7 before a run to spend them.</span></p>
+        <dl class="lines">
+          <div><dt><span lang="ar">صحة قصوى <bdi dir="ltr">+10%</bdi></span><span lang="en">Max health +10%</span></dt><dd><span lang="ar">5 مرات</span><span lang="en">up to 5 times</span></dd></div>
+          <div><dt><span lang="ar">تخطي إضافي <bdi dir="ltr">+1</bdi></span><span lang="en">Extra skip +1</span></dt><dd><span lang="ar">3 مرات</span><span lang="en">up to 3 times</span></dd></div>
+          <div><dt><span lang="ar">بيزيتا البداية <bdi dir="ltr">+3000</bdi></span><span lang="en">Starting pesetas +3000</span></dt><dd><span lang="ar">5 مرات</span><span lang="en">up to 5 times</span></dd></div>
+          <div><dt><span lang="ar">ضرر الأسلحة <bdi dir="ltr">+5%</bdi></span><span lang="en">Weapon damage +5%</span></dt><dd><span lang="ar">5 مرات</span><span lang="en">up to 5 times</span></dd></div>
+          <div><dt><span lang="ar">الصعوبة</span><span lang="en">Difficulty</span></dt><dd><span lang="ar">كل فوز يفتح مستوى، لين 5. الأعداء أقوى والنقاط أكثر</span><span lang="en">each win unlocks a level, up to 5. Stronger enemies, more points</span></dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="notes">
+      <p><b><span lang="ar">الصعوبة تزيد معك.</span><span lang="en">It gets harder as you go.</span></b> <span lang="ar">ضرر الأعداء وسرعتهم وهجومهم تزيد مع كل مرحلة، وآخر 6 غرف على خطورة Professional. الغرفة ترجّع لك <bdi dir="ltr">10%</bdi> من صحتك بس، والزعيم يرجّعها كاملة.</span><span lang="en">Enemies hit harder, faster and more often as you advance, up to Professional rank in the last 6 rooms. A cleared room heals only 10%. A boss heals you fully.</span></p>
+      <p><b><span lang="ar">نخبة في كل غرفة.</span><span lang="en">Elites in every room.</span></b> <span lang="ar">عدوين أكبر وأقوى من البقية، و3 بعد الغرفة 15. يدفعون لك زيادة لما يطيحون.</span><span lang="en">Two enemies bigger and tougher than the rest, three after room 15. They pay extra when they fall.</span></p>
+      <p><b><span lang="ar">التاجر.</span><span lang="en">The merchant.</span></b> <span lang="ar">يطلع في غرفه فقط، ببضاعة وأسعار عشوائية. أسلحته تجي مطورة، والذخيرة كمية كاملة.</span><span lang="en">He only appears in his own rooms, with random goods and prices. His weapons come upgraded and ammo is sold in full stacks.</span></p>
+      <p><b><span lang="ar">غرف سرية.</span><span lang="en">Secret rooms.</span></b> <span lang="ar">تطلع أحيانًا بين القتالات، فيها جائزة وصناديق تكسّرها.</span><span lang="en">Now and then, between fights: a prize, and crates to break.</span></p>
+      <p><b><span lang="ar">القصة مقفلة وقت الجولة.</span><span lang="en">The story is locked during a run.</span></b> <span lang="ar">أبواب الخروج والآلات الكاتبة والرسائل ما تشتغل، والعروض تنقطع.</span><span lang="en">Exits, typewriters and examine texts are off, and cutscenes are skipped.</span></p>
+      <p><b><span lang="ar">قائمة رئيسية جديدة.</span><span lang="en">A new main menu.</span></b> <span lang="ar">بوستر المود يتحرك في الخلفية، والقائمة تتكلم عربي. اتركها بدون ما تضغط شي ويطلع لك كاتسين كرتوني فاني بدل الأصلي.</span><span lang="en">The mod's poster moves behind it and the menu speaks Arabic. Leave it idle and an animated comedy cutscene (in Arabic) plays instead of the original one.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ install ============ -->
+<section class="install" id="install">
+  <div class="wrap">
+    <h2><span lang="ar">التحميل والتركيب</span><span lang="en">Download and install</span></h2>
+
+    <div class="get">
+      <div>
+        <span class="dl" data-download></span>
+        <p><span lang="ar">الإصدار 2، ملف zip واحد حجمه</span><span lang="en">Version 2, one zip file,</span> <bdi data-size></bdi></p>
+      </div>
+      <div>
+        <h3><span lang="ar">وش تحتاج</span><span lang="en">What you need</span></h3>
+        <ul>
+          <li><span lang="ar">نسختك من <bdi>Resident Evil 4 (Ultimate HD Edition)</bdi> على Steam، إصدار 1.1.0. المود ما يشتغل على الريميك.</span><span lang="en">Your own copy of Resident Evil 4 (Ultimate HD Edition) on Steam, version 1.1.0. This is not a mod for the remake.</span></li>
+          <li><span lang="ar">جودة الخامات (Texture Quality) على High، عشان تطلع الأشكال صح.</span><span lang="en">Texture Quality set to High, so everything looks right.</span></li>
+          <li><span lang="ar">يشتغل مع HD Project وبدونه.</span><span lang="en">Works with or without HD Project.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="caution"><b><span lang="ar">قبل ما تبدأ:</span><span lang="en">Before you start:</span></b> <span lang="ar">بداية الجولة تمسح الشنطة الحالية. العب بحفظ مخصص للمود.</span><span lang="en">starting a run wipes your current inventory. Use a separate save for the mod.</span></p>
+
+    <ol class="steps">
+      <li><h3><span lang="ar">فك الضغط</span><span lang="en">Extract the zip</span></h3><p><span lang="ar">في أي مكان، مثلًا سطح المكتب.</span><span lang="en">Anywhere, the desktop is fine.</span></p></li>
+      <li><h3><span lang="ar">دبل كليك على <bdi>Install.bat</bdi></span><span lang="en">Double-click Install.bat</span></h3><p><span lang="ar">يلقى مجلد اللعبة لحاله. لو ما لقاه يطلب منك تختاره: المجلد اللي فيه <bdi>Bin32</bdi> و<bdi>BIO4</bdi>، وعادة يكون <bdi><code>Steam\steamapps\common\Resident Evil 4</code></bdi></span><span lang="en">It finds the game folder by itself. If it can't, it asks you to pick it: the one that holds Bin32 and BIO4, usually <code>Steam\steamapps\common\Resident Evil 4</code></span></p></li>
+      <li><h3><span lang="ar">جاوب على سؤال DXVK</span><span lang="en">Answer the DXVK question</span></h3><p><span lang="ar">اختياري، ويحسّن الأداء على كروت AMD خصوصًا. لو ما تدري اختر لا. ولو طلب صلاحيات المسؤول وافق.</span><span lang="en">Optional. It helps on some computers, AMD cards above all. If you are not sure, choose No. Accept the admin prompt if one shows.</span></p></li>
+      <li><h3><span lang="ar">شغّل اللعبة واضغط <kbd>F8</kbd></span><span lang="en">Start the game and press <kbd>F8</kbd></span></h3><p><span lang="ar">ادخل لعبة جديدة أو أي حفظ أول، والزر يشتغل داخل اللعب مو في القائمة. باليد: اضغط L3 و R3 مع بعض نص ثانية.</span><span lang="en">Start a new game or load any save first: the key works in play, not in the menu. On a pad, hold L3 and R3 together for half a second.</span></p></li>
+    </ol>
+
+    <div class="split">
+      <div>
+        <h3><span lang="ar">لو ما اشتغل المثبّت</span><span lang="en">If the installer doesn't work</span></h3>
+        <p><span lang="ar">انسخ محتوى مجلد <bdi>Files</bdi> (يعني <bdi>Bin32</bdi> و<bdi>BIO4</bdi>) إلى مجلد اللعبة ووافق على الاستبدال. خذ قبلها نسخة من الملفات اللي بتستبدلها، لأن النسخ اليدوي ما يحفظها لك.</span><span lang="en">Copy what is inside the Files folder (Bin32 and BIO4) into the game folder and agree to replace. Back up the files you are about to replace first: a manual copy does not do it for you.</span></p>
+      </div>
+      <div>
+        <h3><span lang="ar">الحذف</span><span lang="en">Uninstall</span></h3>
+        <p><span lang="ar">دبل كليك على <bdi>Uninstall.bat</bdi>. يحذف ملفات المود ويرجّع ملفاتك الأصلية من <bdi><code>Bin32\RE4-Roguelite-backup</code></bdi>. نقاطك تبقى محفوظة في <bdi><code>Bin32\re4_tweaks\roguelite_save.txt</code></bdi> لو رجعت تركبه.</span><span lang="en">Double-click Uninstall.bat. It removes the mod and puts your original files back from <code>Bin32\RE4-Roguelite-backup</code>. Your points stay in <code>Bin32\re4_tweaks\roguelite_save.txt</code> in case you install it again.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ keys ============ -->
+<section class="keys" id="keys">
+  <div class="wrap">
+    <h2><span lang="ar">الأزرار</span><span lang="en">Keys</span></h2>
+    <p class="lead"><span lang="ar">باليد، كل أزرار المود تبدأ بضغطة العصا اليمين (R3) عشان ما تضغطها بالغلط.</span><span lang="en">On a pad, every mod key starts with the right stick pressed in (R3), so you never hit one by accident.</span></p>
+    <table>
+      <thead><tr>
+        <th scope="col"><span lang="ar">وش يسوي</span><span lang="en">What it does</span></th>
+        <th scope="col"><span lang="ar">الكيبورد</span><span lang="en">Keyboard</span></th>
+        <th scope="col"><bdi>Xbox</bdi></th>
+        <th scope="col"><bdi>PlayStation</bdi></th>
+      </tr></thead>
+      <tbody>
+        <tr><th scope="row"><span lang="ar">يبدأ جولة جديدة، ويكمّل بعد التاجر أو الغرفة السرية</span><span lang="en">Start a new run, and continue after the merchant or a secret room</span></th><td><kbd>F8</kbd></td><td><kbd>L3</kbd>+<kbd>R3</kbd> <small><span lang="ar">نص ثانية</span><span lang="en">half a second</span></small></td><td><kbd>L3</kbd>+<kbd>R3</kbd> <small><span lang="ar">نص ثانية</span><span lang="en">half a second</span></small></td></tr>
+        <tr><th scope="row"><span lang="ar">يختار البطاقة الأولى أو الثانية</span><span lang="en">Pick the first or the second card</span></th><td><kbd>1</kbd> <kbd>2</kbd></td><td><kbd>R3</kbd>+<kbd>←</kbd> <kbd>→</kbd></td><td><kbd>R3</kbd>+<kbd>←</kbd> <kbd>→</kbd></td></tr>
+        <tr><th scope="row"><span lang="ar">يتخطى الغرفة بدون مكافأة، مرة وحدة في الجولة. الترقيات وبعض البطاقات تزيدها</span><span lang="en">Skip the room with no reward, once per run. Upgrades and some cards give you more</span></th><td><kbd>F7</kbd></td><td><kbd>R3</kbd>+<kbd>↑</kbd></td><td><kbd>R3</kbd>+<kbd>↑</kbd></td></tr>
+        <tr><th scope="row"><span lang="ar">فك العلق: يعيد تحميل الغرفة من مدخل ثاني لو فيه، والأعداء يرجعون</span><span lang="en">Unstuck: reloads the room, from another entrance if it has one, and the enemies come back</span></th><td><kbd>F9</kbd></td><td><kbd>R3</kbd>+<kbd>↓</kbd></td><td><kbd>R3</kbd>+<kbd>↓</kbd></td></tr>
+        <tr><th scope="row"><span lang="ar">يرتب الشنطة، وهي مسكّرة</span><span lang="en">Sort the case, while it is closed</span></th><td><kbd>F10</kbd></td><td><kbd>R3</kbd>+<kbd>LB</kbd></td><td><kbd>R3</kbd>+<kbd>L1</kbd></td></tr>
+        <tr><th scope="row"><span lang="ar">ينهي الجولة</span><span lang="en">End the run</span></th><td><kbd>F6</kbd></td><td><kbd>R3</kbd>+<kbd>RB</kbd> <small><span lang="ar">ثانية كاملة</span><span lang="en">a full second</span></small></td><td><kbd>R3</kbd>+<kbd>R1</kbd> <small><span lang="ar">ثانية كاملة</span><span lang="en">a full second</span></small></td></tr>
+      </tbody>
+      <tbody>
+        <tr class="group"><th colspan="4" scope="colgroup"><span lang="ar">قبل الجولة: متجر الترقيات</span><span lang="en">Before a run: the upgrade shop</span></th></tr>
+        <tr><th scope="row"><span lang="ar">يفتح المتجر ويسكّره</span><span lang="en">Open and close the shop</span></th><td><kbd>F7</kbd></td><td><kbd>R3</kbd>+<kbd>↑</kbd></td><td><kbd>R3</kbd>+<kbd>↑</kbd></td></tr>
+        <tr><th scope="row"><span lang="ar">بالترتيب: صحة، تخطي، بيزيتا، ضرر، الصعوبة</span><span lang="en">In order: health, skip, pesetas, damage, difficulty</span></th><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> <kbd>5</kbd></td><td><kbd>R3</kbd>+<kbd>←</kbd> <kbd>→</kbd> <kbd>↓</kbd> <kbd>LB</kbd> <kbd>RB</kbd></td><td><kbd>R3</kbd>+<kbd>←</kbd> <kbd>→</kbd> <kbd>↓</kbd> <kbd>L1</kbd> <kbd>R1</kbd></td></tr>
+        <tr><th scope="row"><span lang="ar">يبدّل لغة المود: عربي أو إنجليزي</span><span lang="en">Switch the mod's language: English or Arabic</span></th><td><kbd>6</kbd></td><td class="none"><span lang="ar">من الكيبورد</span><span lang="en">keyboard only</span></td><td class="none"><span lang="ar">من الكيبورد</span><span lang="en">keyboard only</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ help ============ -->
+<section class="help" id="help">
+  <div class="wrap">
+    <h2><span lang="ar">مشاكل وأسئلة</span><span lang="en">Problems and questions</span></h2>
+    <div class="qa">
+      <details><summary><span lang="ar">أضغط F8 وما يصير شي</span><span lang="en">I press F8 and nothing happens</span></summary><p><span lang="ar">تأكد إنك داخل اللعب مو في القائمة، وإن الملف <bdi><code>Bin32\dinput8.dll</code></bdi> موجود في مجلد اللعبة.</span><span lang="en">Make sure you are in play and not in the menu, and that <code>Bin32\dinput8.dll</code> is in the game folder.</span></p></details>
+      <details><summary><span lang="ar">علقت في جدار أو في الهواء</span><span lang="en">I'm stuck in a wall or in the air</span></summary><p><span lang="ar">اضغط F9 (باليد R3 مع تحت). الغرفة تتحمل من جديد من مدخل ثاني لو فيه، والأعداء يرجعون. لو تكرر، تخطاها بـ F7.</span><span lang="en">Press F9 (pad: R3 and down). The room loads again, from another entrance if it has one, and the enemies come back. If it happens again, skip the room with F7.</span></p></details>
+      <details><summary><span lang="ar">ويندوز يقول <bdi>Windows protected your PC</bdi></span><span lang="en">Windows says "Windows protected your PC"</span></summary><p><span lang="ar">حمّل المود من هذي الصفحة فقط. إذا كان الملف منها، اضغط <bdi>More info</bdi> ثم <bdi>Run anyway</bdi>.</span><span lang="en">Only download the mod from this page. If that is where your file came from, click More info, then Run anyway.</span></p></details>
+      <details><summary><span lang="ar">شكل واحد من الأعداء غلط</span><span lang="en">An enemy looks wrong</span></summary><p><span lang="ar">خل جودة الخامات (Texture Quality) على High من إعدادات اللعبة.</span><span lang="en">Set Texture Quality to High in the game's settings.</span></p></details>
+      <details><summary><span lang="ar">اللعبة تقفل</span><span lang="en">The game crashes</span></summary><p><span lang="ar">احتفظ بالملف <bdi><code>Bin32\dinput8.log</code></bdi> قبل ما تشغل اللعبة مرة ثانية، وأرسله مع وصف وش كنت تسوي.</span><span lang="en">Keep the file <code>Bin32\dinput8.log</code> before you start the game again, and send it with a note on what you were doing.</span> <a data-contact hidden><span lang="ar">أرسل البلاغ هنا</span><span lang="en">Send the report here</span></a><span data-nocontact><span lang="ar">مكان إرسال البلاغات ينحط هنا مع الإصدار.</span><span lang="en">Where to send reports will be added here with the release.</span></span></p></details>
+      <details><summary><span lang="ar">هل يخرب حفظي؟</span><span lang="en">Will it harm my save?</span></summary><p><span lang="ar">بداية الجولة تمسح الشنطة اللي معك، عشان كذا العب بحفظ مخصص للمود. وما تقدر تحفظ وسط الجولة.</span><span lang="en">Starting a run wipes the inventory you are carrying, so use a separate save for the mod. You can't save during a run.</span></p></details>
+      <details><summary><span lang="ar">عندي re4_tweaks من قبل</span><span lang="en">I already have re4_tweaks</span></summary><p><span lang="ar">المود مبني على نسخة معدلة منه وياخذ مكانه. المثبّت يحفظ نسختك ويرجعها لما تحذف المود. قائمة re4_tweaks تبقى على F1.</span><span lang="en">The mod is built on a modified version of it and takes its place. The installer keeps your copy and puts it back when you uninstall. The re4_tweaks menu is still on F1.</span></p></details>
+      <details><summary><span lang="ar">بأي لغة المود؟</span><span lang="en">What language is it in?</span></summary><p><span lang="ar">الكتابة عربي لو ويندوز فيه كيبورد عربي، وإلا إنجليزي. تبدلها قبل الجولة: F7 ثم 6. أصوات القائمة الرئيسية عربية.</span><span lang="en">The text is in English, or in Arabic if Windows has an Arabic keyboard. Change it before a run: F7, then 6. The main menu's voices are Arabic.</span></p></details>
+      <details><summary><span lang="ar">كم سعره؟</span><span lang="en">What does it cost?</span></summary><p><span lang="ar">مجاني. لو أحد باعه لك فهو مو من هنا.</span><span lang="en">Nothing, it is free. If someone sold it to you, it did not come from here.</span></p></details>
+    </div>
+
+    <div class="version" id="version">
+      <h2><span lang="ar">الإصدارات</span><span lang="en">Versions</span></h2>
+      <h3><span lang="ar">الإصدار 2</span><span lang="en">Version 2</span> <time datetime="2027-01-01" data-date></time></h3>
+      <p><span lang="ar">أول إصدار عام.</span><span lang="en">The first public release.</span></p>
+      <ul>
+        <li><span lang="ar">جولة من 30 غرفة، وزعيم كل 10 غرف</span><span lang="en">A 30-room run with a boss every 10 rooms</span></li>
+        <li><span lang="ar">30 بطاقة و16 عتاد بداية</span><span lang="en">30 cards and 16 starting kits</span></li>
+        <li><span lang="ar">واجهة عربية وإنجليزية، وأزرار ليد Xbox وPlayStation</span><span lang="en">English and Arabic text, and keys for Xbox and PlayStation pads</span></li>
+        <li><span lang="ar">شاشة بداية متحركة وكاتسين جديد للقائمة</span><span lang="en">A moving title screen and a new menu cutscene</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ credits ============ -->
+<section class="credits" id="credits">
+  <div class="wrap">
+    <h2><span lang="ar">الحقوق</span><span lang="en">Credits</span></h2>
+    <p class="by"><span lang="ar">إنتاج برزدنت</span><span lang="en">Made by <span class="keep" lang="ar">برزدنت</span></span></p>
+    <dl class="lines">
+      <div><dt><a href="https://github.com/nipkownix/re4_tweaks">re4_tweaks</a></dt><dd><span lang="ar">الأساس اللي انبنى عليه المود، من nipkow. النسخة المستخدمة هنا معدّلة وليست الأصلية.</span><span lang="en">The base this mod is built on, by nipkow. The version used here is altered and is not the original.</span></dd></div>
+      <div><dt><a href="https://github.com/doitsujin/dxvk">DXVK</a></dt><dd><span lang="ar">الإضافة الاختيارية للأداء، إصدار 3.1.1 الرسمي بدون تعديل. حقوق Philip Rebohle ومساهمي DXVK، برخصة zlib/libpng.</span><span lang="en">The optional performance add-on, official 3.1.1 build, unmodified. Copyright Philip Rebohle and DXVK contributors, zlib/libpng licence.</span></dd></div>
+      <div><dt><bdi>Dr. Salvador in Main Game</bdi></dt><dd><span lang="ar">ملفات سوبر سلفادور، من Nexus Mods رقم 217. الحقوق لصاحبه.</span><span lang="en">Super Salvador's files, Nexus Mods number 217. All credit to its author.</span></dd></div>
+      <div><dt><a href="https://github.com/jyuntins/harmony4d">Harmony4D</a></dt><dd><span lang="ar">حركة لقطتين قتاليتين، من Jyun-Ting Song وزملائه.</span><span lang="en">The motion in two fighting moments, by Jyun-Ting Song et al.</span></dd></div>
+      <div><dt><bdi>Capcom</bdi></dt><dd><span lang="ar">Resident Evil وكل شخصياتها. وفي المود موديلات وحركات وأصوات وموسيقى من <bdi>Resident Evil 2 Remake</bdi> و<bdi>Resident Evil 3 Remake</bdi> و<bdi>Resident Evil 5</bdi> و<bdi>Resident Evil Veronica</bdi>. كل الحقوق لـ Capcom.</span><span lang="en">Resident Evil and all its characters. The mod also uses models, animations, sounds and music from Resident Evil 2 Remake, Resident Evil 3 Remake, Resident Evil 5 and Resident Evil Veronica. All rights to Capcom.</span></dd></div>
+      <div><dt><span lang="ar">خطوط الموقع</span><span lang="en">Site fonts</span></dt><dd><span lang="ar">Changa وCairo، <a href="fonts/OFL.txt">برخصة SIL Open Font License</a>.</span><span lang="en">Changa and Cairo, <a href="fonts/OFL.txt">SIL Open Font License</a>.</span></dd></div>
+    </dl>
+    <details class="licence">
+      <summary><span lang="ar">نص ترخيص re4_tweaks</span><span lang="en">The re4_tweaks licence</span></summary>
+      <pre dir="ltr" lang="en" class="keep" tabindex="0">Copyright (C) 2021 nipkow
+
+This software is provided 'as-is', without any express or implied warranty. In no event will the
+authors be held liable for any damages arising from the use of this software.
+Permission is granted to anyone to use this software for any purpose, including commercial
+applications, and to alter it and redistribute it freely, subject to the following restrictions:
+
+  1. The origin of this software must not be misrepresented; you must not claim that you wrote the
+     original software. If you use this software in a product, an acknowledgment in the product
+     documentation would be appreciated but is not required.
+  2. Altered source versions must be plainly marked as such, and must not be misrepresented as
+     being the original software.
+  3. This notice may not be removed or altered from any source distribution.</pre>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><span lang="ar">RE4 Roguelite مود غير رسمي من المعجبين ومجاني، وما له أي ارتباط بشركة Capcom ولا هي معتمدته. Resident Evil علامة تجارية لـ Capcom. المود ما يشتغل بدون نسختك من اللعبة.</span><span lang="en">RE4 Roguelite is a free, unofficial fan mod. It is not affiliated with or endorsed by Capcom. Resident Evil is a trademark of Capcom. The mod does not run without your own copy of the game.</span></p>
+    <p><a data-contact hidden><span lang="ar">تواصل وبلاغات</span><span lang="en">Contact and reports</span></a> <a href="#top"><span lang="ar">فوق</span><span lang="en">Back to top</span></a></p>
+  </div>
+</footer>
+<script src="config.js"></script>
+<script src="cards.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

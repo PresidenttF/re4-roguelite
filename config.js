@@ -1,0 +1,8 @@
+// The only file to edit when the mod goes out. Leave a value empty ("") and the site stays honest about it.
+// كل اللي يتغيّر وقت الإصدار هنا فقط. اترك القيمة فاضية لو ما عندك رابط.
+const SITE = {
+  download: "",               // رابط ملف المود المباشر، مثال: "https://..."  (فاضي = الزر يقول متى ينزل)
+  release: "2027-01-01",      // تاريخ الإصدار
+  size: "524 MB",             // حجم الملف
+  contact: "",                // رابط البلاغات أو المجتمع (Discord, YouTube...)  (فاضي = ما يظهر)
+};
