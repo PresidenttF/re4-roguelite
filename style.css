@@ -54,18 +54,18 @@ kbd { display: inline-block; min-width: 2.1em; padding: .1em .5em; text-align: c
 .fig { position: relative; }
 .fig img { width: 100%; height: auto; }
 .stage > .fig { position: absolute; transform: translate(calc(var(--sx, 0) * var(--d)), calc(var(--sy, 0) * var(--d))); }
-.stage .s1  { left: 31.41%; top: -1.94%; width: 65.16%; --d: 5px; }
-.stage .s2  { left: 23.67%; top: 16.53%; width: 40.51%; --d: 9px; }
-.stage .s3 { left: 67.11%; top: 20.69%; width: 40.7%;  --d: 10px; }
+/* who they are is a surprise: only the same pair of eyes, three times */
+.eyes { display: flex; justify-content: space-between; translate: -50% -50%; }
+.e1 { left: 41%; top: 45%; width: 3.4%; }
+.e2 { left: 79.5%; top: 41%; width: 4.2%; }
+.e3 { left: 92%; top: 47%; width: 2.8%; }
 .stage .leon { left: 42.23%; top: 28.82%; width: 32.19%; --d: 22px; }
 .mist { inset: -10%; background: url(img/mist.webp) 0 0/640px; opacity: .11; animation: mist 60s linear infinite; }
 @keyframes mist { to { background-position: 640px -640px; } }
 .embers { inset: 0; width: 100%; height: 100%; }
-.eye { position: absolute; width: var(--e); aspect-ratio: 1.5; translate: -50% -50%; mix-blend-mode: screen; background: radial-gradient(closest-side, #ff5a3c, #f21a0a 28%, #a8080055 55%, transparent); animation: glow 4s ease-in-out infinite alternate; }
+.eye { width: 44%; aspect-ratio: 1.6; mix-blend-mode: screen; background: radial-gradient(closest-side, #ff5a3c, #f21a0a 28%, #a8080055 55%, transparent); animation: glow 4s ease-in-out infinite alternate; }
 @keyframes glow { from { opacity: .7; } }
-.s2 .eye  { --e: 7.9%; aspect-ratio: 2; left: 43.26%; top: 18.06%; } .s2 .eye:last-child { left: 50.14%; top: 17.69%; }
-.s3 .eye { --e: 11.5%; aspect-ratio: 1; left: 49.73%; top: 17.97%; }   .s3 .eye:last-child { left: 59.37%; top: 18.25%; animation-delay: -1s; }
-.s1 .eye  { --e: 5.6%; left: 51.78%; top: 18.46%; }
+.e2 .eye { animation-delay: -1s; } .e3 .eye { animation-delay: -2.5s; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #0b0f0af2, #0b0f0abf 30%, transparent 50%), linear-gradient(0deg, var(--night), transparent 26%); pointer-events: none; }
 .pitch { position: absolute; left: clamp(1.25rem, 5vw, 6rem); top: 54%; translate: 0 -50%; width: clamp(20rem, 32vw, 34rem); }
 .pitch h1 img { width: 112%; max-width: none; height: auto; margin-inline: -6%; }
