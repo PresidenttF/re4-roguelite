@@ -5,4 +5,5 @@ const SITE = {
   release: "2027-01-01",      // تاريخ الإصدار
   size: "524 MB",             // حجم الملف
   contact: "",                // رابط البلاغات أو المجتمع (Discord, YouTube...)  (فاضي = ما يظهر)
+  visitors: "re4-roguelite",  // كود GoatCounter لعداد الزوار، مثال: "mysite"  (فاضي = ما فيه عداد)
 };

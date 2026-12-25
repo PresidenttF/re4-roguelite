@@ -32,6 +32,17 @@ function texts() {
   drawLists();
   draw();
 }
+if (SITE.visitors) {
+  const goat = `https://${SITE.visitors}.goatcounter.com`, s = document.createElement("script");
+  s.dataset.goatcounter = goat + "/count";
+  s.src = "https://gc.zgo.at/count.js";
+  document.body.append(s);
+  fetch(goat + "/counter/TOTAL.json").then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+    const n = Number(d.count.replace(/\D/g, ""));
+    $$("[data-visitors] b").forEach(b => b.textContent = n.toLocaleString("en"));
+    $("[data-visitors]").hidden = !n;
+  }).catch(() => {});   // blocked, offline or no visits yet: the line stays hidden
+}
 if (SITE.contact) {
   $$("[data-contact]").forEach(a => { a.href = SITE.contact; a.hidden = false; });
   $$("[data-nocontact]").forEach(e => e.hidden = true);
