@@ -139,6 +139,8 @@ details[open] > :last-child { padding-bottom: 1.5rem; }
 
 /* ---- details ---- */
 .more { background: var(--moss); }
+.trailer { padding-bottom: 0; }
+.trailer iframe { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 2rem; border: 1px solid var(--ash); background: #000; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 4rem; margin-top: 2.5rem; }
 .split p { margin-top: .4rem; color: var(--ash); }
 .lines { margin-top: 1rem; }

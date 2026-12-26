@@ -43,6 +43,11 @@ if (SITE.visitors) {
     $("[data-visitors]").hidden = !n;
   }).catch(() => {});   // blocked, offline or no visits yet: the line stays hidden
 }
+const film = SITE.trailer.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})/);
+if (film) {
+  $(".trailer iframe").src = "https://www.youtube-nocookie.com/embed/" + film[1] + "?rel=0";
+  $$("[data-trailer]").forEach(e => e.hidden = false);
+}
 if (SITE.contact) {
   $$("[data-contact]").forEach(a => { a.href = SITE.contact; a.hidden = false; });
   $$("[data-nocontact]").forEach(e => e.hidden = true);
