@@ -103,22 +103,30 @@ still.onclick = () => { freeze(!frozen); root.classList.toggle("motion", !frozen
 freeze(frozen);
 
 /* ---------- the card table: the mod's cards, odds and growth, without the fights ---------- */
-const FIRST = { gun: 1, knife: 1, hp: 1, ehp: 1, espd: 1, money: 1, price: 1 };
-const CAPS = { knife: 6, hp: 3, ehp: 2.5, espd: 1.5 };      // RogueliteRules.h
-const STATS = [["gun", "ضرر الأسلحة", "Gun damage", 1], ["knife", "ضرر السكين", "Knife damage", 1], ["hp", "صحتك القصوى", "Your max health", 1], ["ehp", "صحة الأعداء", "Enemy health", -1], ["espd", "سرعة الأعداء", "Enemy speed", -1], ["money", "فلوس الغرف", "Room money", 1], ["price", "أسعار التاجر", "Merchant prices", -1]];
+const FIRST = { gun: 1, knife: 1, hp: 1, ehp: 1, espd: 1, money: 1, price: 1, hurt: 1 };
+const CAPS = { knife: 6, hp: 3, ehp: 2.5, espd: 1.5, hurt: 1.75 };      // RogueliteRules.h
+const STATS = [["gun", "ضرر الأسلحة", "Gun damage", 1], ["knife", "ضرر السكين", "Knife damage", 1], ["hp", "صحتك القصوى", "Your max health", 1], ["hurt", "الضرر اللي يجيك", "Damage you take", -1], ["ehp", "صحة الأعداء", "Enemy health", -1], ["espd", "سرعة الأعداء", "Enemy speed", -1], ["money", "فلوس الغرف", "Room money", 1], ["price", "أسعار التاجر", "Merchant prices", -1]];
 let S;
 function shuffled(n) { const a = [...Array(n).keys()]; for (let i = n; i-- > 1;) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function newRun() { S = { cleared: 1, kit: rnd(KITS.length), m: { ...FIRST }, taken: [], bag: [], hand: [] }; if (KITS[S.kit][1].startsWith("Knife:")) S.m.knife = 2; dealTwo(); }
+function newRun() { S = { cleared: 1, skips: 1, kit: rnd(KITS.length), m: { ...FIRST }, taken: [], bag: [], hand: [] }; if (KITS[S.kit][1].startsWith("Knife:")) S.m.knife = 2; dealTwo(); }
+function dealOne(other) {      // the two cards of an offer never take the same thing (FairPair)
+  for (;; S.bag = shuffled(CARDS.length)) for (let k = S.bag.length; k-- > 0;) {
+    const c = CARDS[S.bag[k]];
+    if (c[7] === other || (c[6].skip < 0 && S.skips < 1) || (c[6].hurt && S.m.hurt >= CAPS.hurt)) continue;
+    S.bag.splice(k, 1);
+    return c;
+  }
+}
 function dealTwo() {
-  if (S.bag.length < 2) S.bag = [...shuffled(CARDS.length).filter(i => i !== S.bag[0]), ...S.bag];
-  S.hand = [CARDS[S.bag.pop()], CARDS[S.bag.pop()]];
+  const first = dealOne();
+  S.hand = [first, dealOne(first[7])];
   const roll = rnd(1000);      // 1.5% legendary, 5% rare, as in the mod
   if (roll < 65 && !(roll < 15 && S.cleared >= 29)) S.hand[0] = roll < 15 ? LEGEND[rnd(LEGEND.length)] : RARE[rnd(RARE.length)];
 }
 function pick(i) {
   const c = S.hand[i];
   if (!c || S.cleared >= 30) return;
-  for (const [k, v] of Object.entries(c[6])) k === "gamble" ? rnd(2) && (S.m.ehp *= v) : S.m[k] *= v;
+  for (const [k, v] of Object.entries(c[6])) k === "skip" ? S.skips += v : S.m[k] *= v;
   for (const k in CAPS) S.m[k] = Math.min(S.m[k], CAPS[k]);
   S.taken.push(c);
   S.cleared += S.cleared === 10 || S.cleared === 20 ? 2 : 1;      // the merchant after those two bosses is a room of his own
