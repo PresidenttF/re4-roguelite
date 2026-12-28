@@ -104,10 +104,11 @@ freeze(frozen);
 
 /* ---------- the card table: the mod's cards, odds and growth, without the fights ---------- */
 const FIRST = { gun: 1, knife: 1, hp: 1, ehp: 1, espd: 1, money: 1, price: 1 };
+const CAPS = { knife: 6, hp: 3, ehp: 2.5, espd: 1.5 };      // RogueliteRules.h
 const STATS = [["gun", "ضرر الأسلحة", "Gun damage", 1], ["knife", "ضرر السكين", "Knife damage", 1], ["hp", "صحتك القصوى", "Your max health", 1], ["ehp", "صحة الأعداء", "Enemy health", -1], ["espd", "سرعة الأعداء", "Enemy speed", -1], ["money", "فلوس الغرف", "Room money", 1], ["price", "أسعار التاجر", "Merchant prices", -1]];
 let S;
 function shuffled(n) { const a = [...Array(n).keys()]; for (let i = n; i-- > 1;) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function newRun() { S = { cleared: 1, kit: rnd(KITS.length), m: { ...FIRST }, taken: [], bag: [], hand: [] }; dealTwo(); }
+function newRun() { S = { cleared: 1, kit: rnd(KITS.length), m: { ...FIRST }, taken: [], bag: [], hand: [] }; if (KITS[S.kit][1].startsWith("Knife:")) S.m.knife = 2; dealTwo(); }
 function dealTwo() {
   if (S.bag.length < 2) S.bag = [...shuffled(CARDS.length).filter(i => i !== S.bag[0]), ...S.bag];
   S.hand = [CARDS[S.bag.pop()], CARDS[S.bag.pop()]];
@@ -118,6 +119,7 @@ function pick(i) {
   const c = S.hand[i];
   if (!c || S.cleared >= 30) return;
   for (const [k, v] of Object.entries(c[6])) k === "gamble" ? rnd(2) && (S.m.ehp *= v) : S.m[k] *= v;
+  for (const k in CAPS) S.m[k] = Math.min(S.m[k], CAPS[k]);
   S.taken.push(c);
   S.cleared += S.cleared === 10 || S.cleared === 20 ? 2 : 1;      // the merchant after those two bosses is a room of his own
   if (S.cleared < 30) dealTwo();
