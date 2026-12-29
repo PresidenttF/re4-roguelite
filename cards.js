@@ -8,7 +8,7 @@ const CARDS = [
   ["المقاتل المحترف", "Knife Fighter", "ضرر السكين +50%", "Knife damage +50%", "ضرر الأسلحة النارية -10%", "Gun damage -10%", { knife: 1.5, gun: .9 }, "Guns"],
   ["صائد الجوائز", "Bounty Hunter", "مكافأة النخبة ×2", "Elite reward ×2", "عدو نخبة إضافي في كل غرفة", "One more elite enemy in every room", {}, "Elites"],
   ["السوق السوداء", "Black Market", "أسعار التاجر -35%", "Merchant prices -35%", "فلوس الغرف ×0.7", "Room money ×0.7", { price: .65, money: .7 }, "Gold"],
-  ["جزار المناشير", "Chainsaw Butcher", "مكافأة أبو منشار ×2 والنخبة ×1.5", "Chainsaw man reward ×2, elite reward ×1.5", "بدون علاج بعد 3 غرف", "No healing after the next 3 rooms", {}, "NoHeal"],
+  ["جزار المناشير", "Chainsaw Butcher", "مكافأة أبو منشار ×2 والنخبة ×1.5", "Chainsaw man reward ×2, elite reward ×1.5", "ما تتعالج عند نهاية الغرفة، لمدة 3 غرف", "No healing after rooms, for 3 rooms", {}, "NoHeal"],
   ["المقامر", "Gambler", "نص الحظ: 12000 بيزيتا الآن", "Half the time: 12000 pesetas now", "نص الحظ: تخسر نص فلوسك ونص صحتك", "Half the time: lose half your money and half your health", {}, "Luck"],
   ["المرتزق", "Mercenary", "5000 بيزيتا الآن", "5000 pesetas now", "الأعداء أسرع 10%", "Enemies 10% faster", { espd: 1.1 }, "FoeSpeed"],
   ["قلب الأسد", "Lionheart", "صحتك القصوى +50%", "Your max health +50%", "ضرر الأسلحة النارية -15%", "Gun damage -15%", { hp: 1.5, gun: .85 }, "Guns"],
