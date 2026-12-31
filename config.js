@@ -5,6 +5,6 @@ const SITE = {
   release: "2027-01-01",      // تاريخ الإصدار
   size: "512 MB",             // حجم الملف
   trailer: "https://www.youtube.com/watch?v=hEz_mj-lPFg",  // رابط التريلر على YouTube  (فاضي = ما يظهر)
-  contact: "",                // رابط البلاغات أو المجتمع (Discord, YouTube...)  (فاضي = ما يظهر)
+  contact: "https://www.youtube.com/@FaisalOldG",                // رابط البلاغات أو المجتمع (Discord, YouTube...)  (فاضي = ما يظهر)
   visitors: "re4-roguelite",  // كود GoatCounter لعداد الزوار، مثال: "mysite"  (فاضي = ما فيه عداد)
 };
