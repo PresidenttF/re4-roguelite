@@ -6,6 +6,7 @@ const rnd = n => Math.floor(Math.random() * n);
 
 /* ---------- language, download state ---------- */
 const TITLE = { ar: "RE4 Roguelite | مود روغلايت لـ Resident Evil 4 (2005)", en: "RE4 Roguelite | a roguelite mod for Resident Evil 4 (2005)" };
+let downloads = 0;
 function texts() {
   document.title = TITLE[root.lang];
   const day = new Date(SITE.release + "T00:00:00");
@@ -27,11 +28,21 @@ function texts() {
         : `${left} ${left === 1 ? "day" : "days"} to go, the download will be here`;
     }
     b.append(s);
+    if (downloads) {
+      const n = document.createElement("small");
+      n.textContent = (ar() ? "عدد التحميلات: " : "Downloads: ") + downloads.toLocaleString("en");
+      b.append(n);
+    }
     e.replaceChildren(b);
   });
   drawLists();
   draw();
 }
+const repo = SITE.download.match(/github\.com\/([^/]+\/[^/]+)\/releases/);
+if (repo) fetch(`https://api.github.com/repos/${repo[1]}/releases?per_page=100`).then(r => r.ok ? r.json() : Promise.reject()).then(list => {      // GitHub's own count, all versions together
+  downloads = list.flatMap(r => r.assets).reduce((n, f) => n + f.download_count, 0);
+  texts();
+}).catch(() => {});   // offline or over GitHub's limit: the button stays without a number
 if (SITE.visitors) {
   const goat = `https://${SITE.visitors}.goatcounter.com`, s = document.createElement("script");
   s.dataset.goatcounter = goat + "/count";
