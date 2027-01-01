@@ -160,6 +160,23 @@ details[open] > :last-child { padding-bottom: 1.5rem; }
 .steps li { counter-increment: s; display: grid; grid-template-columns: 5rem 1fr; column-gap: 1.5rem; padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
 .steps li::before { content: counter(s); grid-row: span 2; font: 800 4.5rem/1 var(--head); color: #ef3a28; }
 .steps p { color: var(--ash); }
+/* the update steps: small drawn windows, in the look of the guide inside the zip */
+.update { margin-block: clamp(3.5rem, 7vw, 5.5rem) 3rem; } .update h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+.shots { margin-top: 1rem; }
+.shots li { grid-template: auto 1fr / 5rem minmax(0, 1fr) minmax(0, 24rem); }
+.win { grid-area: 1 / 3 / span 2; align-self: center; direction: ltr; overflow: hidden; border-radius: 7px; color: #26282c; background: #f4f4f6; font: 400 .95rem/1.5 "Segoe UI", Cairo, sans-serif; box-shadow: 0 12px 28px #0009; user-select: none; }
+.win b { display: flex; justify-content: space-between; padding: .3rem .8rem; font-weight: 400; font-size: .85rem; background: #e1e2e8; } .win b::after { content: "\2715"; }
+.win > div { min-height: 8.5rem; padding: .7rem; display: flex; flex-direction: column; justify-content: center; }
+.win i { font-style: normal; padding: .25rem .8rem; color: #5f636b; }
+.win .hit { position: relative; font-weight: 700; color: #fff; background: #c4121c; border-radius: 4px; }
+.cur { position: absolute; inset: 45% 6% auto auto; width: 20px; fill: #fff; stroke: #111; stroke-width: 1.5; }
+.page > div { align-items: center; background: var(--night); } .page .hit { padding: .5rem 2.2rem; font: 800 1.3rem/1.5 var(--head); } .page .cur { right: .6rem; }
+.zip > div { flex-direction: row; align-items: center; justify-content: space-between; gap: .75rem; }
+.file { flex: 1; text-align: center; font-size: .85rem; } .file::before { content: ""; display: block; width: 3.2rem; height: 2.5rem; margin: 0 auto .4rem; border-radius: 4px; background: linear-gradient(90deg, transparent 44%, #4a4a4a 44% 56%, transparent 56%), #f6cb5c; }
+.menu { flex: 1.1; display: grid; padding: .35rem; background: #fff; border-radius: 6px; box-shadow: 0 4px 14px #0004; }
+.list i::before { content: ""; display: inline-block; width: .8rem; height: 1rem; margin-inline-end: .7rem; vertical-align: -.15em; border-radius: 2px; background: #c9ccd3; } .list .dir::before { background: #f6cb5c; } .list .hit::before { background: #fff; }
+.ask > div { justify-content: space-between; } .ask div > span:first-child { padding: .3rem; font-size: 1.05rem; } html[lang=ar] .ask div > span:first-child { direction: rtl; }
+.btns { display: flex; justify-content: flex-end; gap: .6rem; } .btns i { min-width: 6rem; text-align: center; background: #fff; border: 1px solid #c9ccd3; border-radius: 4px; } .btns .cur { right: .5rem; }
 
 /* ---- keys ---- */
 .keys { background: var(--moss); }
@@ -211,6 +228,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .track { grid-template-columns: repeat(9, 1fr) 2.6fr; gap: 3px; font-size: .85rem; }
   .hand { gap: .75rem; } .card { min-height: 16rem; padding: 1rem .9rem; } .card strong { font-size: 1.3rem; } .card span { font-size: .95rem; }
   .steps li { grid-template-columns: 3rem 1fr; column-gap: .75rem; } .steps li::before { font-size: 3rem; }
+  .shots li { grid-template: auto auto auto / 3rem minmax(0, 1fr); } .win { grid-area: 3 / 2; width: 100%; max-width: 24rem; margin-top: 1rem; }
   .lines div, .credits .lines div { grid-template-columns: 1fr; gap: 0; }
   /* the table turns into one block per action */
   .keys table, .keys tbody, .keys tr, .keys th, .keys td { display: block; }
