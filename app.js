@@ -19,7 +19,7 @@ function texts() {
     if (SITE.download) {
       b.href = SITE.download;
       b.append(ar() ? "حمّل المود" : "Download the mod");
-      s.textContent = (ar() ? "الإصدار 4، " : "Version 4, ") + SITE.size;
+      s.textContent = (ar() ? "الإصدار 5، " : "Version 5, ") + SITE.size;
     } else {
       b.className = "soon";
       b.append(left > 0 ? (ar() ? `ينزل ${date}` : `Out on ${date}`) : (ar() ? "التحميل ينفتح قريبًا" : "Download opens soon"));

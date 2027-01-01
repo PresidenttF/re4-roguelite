@@ -162,7 +162,7 @@ details[open] > :last-child { padding-bottom: 1.5rem; }
 .steps p { color: var(--ash); }
 /* the update steps: small drawn windows, in the look of the guide inside the zip */
 .update { margin-block: clamp(3.5rem, 7vw, 5.5rem) 3rem; } .update h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
-.shots { margin-top: 1rem; }
+.shots { margin-top: 1rem; } .update > p:not(.lead) { margin-top: .6rem; color: var(--ash); } .update > h3 { margin-top: 2.5rem; }
 .shots li { grid-template: auto 1fr / 5rem minmax(0, 1fr) minmax(0, 24rem); }
 .win { grid-area: 1 / 3 / span 2; align-self: center; direction: ltr; overflow: hidden; border-radius: 7px; color: #26282c; background: #f4f4f6; font: 400 .95rem/1.5 "Segoe UI", Cairo, sans-serif; box-shadow: 0 12px 28px #0009; user-select: none; }
 .win b { display: flex; justify-content: space-between; padding: .3rem .8rem; font-weight: 400; font-size: .85rem; background: #e1e2e8; } .win b::after { content: "\2715"; }
