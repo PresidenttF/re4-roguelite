@@ -10,16 +10,17 @@ let downloads = 0;
 function texts() {
   document.title = TITLE[root.lang];
   const day = new Date(SITE.release + "T00:00:00");
-  const date = ar() ? `${day.getDate()}/${day.getMonth() + 1}/${day.getFullYear()}` : day.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const show = d => ar() ? `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}` : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const date = show(day);
   const left = Math.ceil((day - Date.now()) / 864e5);
-  $$("[data-date]").forEach(e => { e.textContent = date; e.dateTime = SITE.release; });
+  $$("[data-date]").forEach(e => { e.textContent = show(new Date(e.dateTime + "T00:00:00")); });
   $$("[data-size]").forEach(e => e.textContent = SITE.size);
   $$("[data-download]").forEach(e => {
     const b = document.createElement(SITE.download ? "a" : "div"), s = document.createElement("small");
     if (SITE.download) {
       b.href = SITE.download;
       b.append(ar() ? "حمّل المود" : "Download the mod");
-      s.textContent = (ar() ? "الإصدار 5، " : "Version 5, ") + SITE.size;
+      s.textContent = (ar() ? "الإصدار 6، " : "Version 6, ") + SITE.size;
     } else {
       b.className = "soon";
       b.append(left > 0 ? (ar() ? `ينزل ${date}` : `Out on ${date}`) : (ar() ? "التحميل ينفتح قريبًا" : "Download opens soon"));
